@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen recording to GIF: the four cuts that make it uploadable</title>
+<meta name="description" content="A short screen recording is 20-100 MB. Four cuts — trim, frame rate, crop, byte target — make it something a chat client accepts.">
+<style>
+body{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#1b1b1f}
+h1{font-size:30px;line-height:1.25;letter-spacing:-.02em}
+h2{font-size:19px;margin-top:34px}
+ol,ul{padding-left:22px}li{margin:8px 0}
+code{background:#f4f4f6;padding:2px 5px;border-radius:4px;font-size:14px}
+footer{margin-top:44px;color:#6b6b73;font-size:14px;border-top:1px solid #e6e6ea;padding-top:16px}
+</style>
+</head>
+<body>
+<h1>Screen recording to GIF: the four cuts that make it uploadable</h1>
+
+<p>A screen capture is easy to take and hard to send. The recorder writes whatever it saw — 30 to 60 fps at full display resolution — and a twelve-second bug reproduction lands at 20–100 MB. Ticket systems cap attachments, chat clients silently re-compress, and support portals reject the file with a generic "invalid file type".</p>
+
+<p>Four cuts, in this order, turn that into something that uploads and still shows the bug.</p>
+
+<h2>1. Trim both ends</h2>
+
+<p>The first two seconds are the recorder warming up; the last two are you reaching for the stop button. Cutting them is free: 5 of 12 seconds gone is roughly 40% of the bytes, and no information is lost.</p>
+
+<h2>2. Re-sample the frame rate to the motion</h2>
+
+<p>Cursor movement is legible at 10 fps. A loading spinner is not — it reads as broken. So the frame rate should follow what the animation actually needs, not the recorder's default. For a menu opening or a drag-and-drop, 10–12 fps is indistinguishable from 60 in a chat window.</p>
+
+<h2>3. Crop to the panel under discussion</h2>
+
+<p>A 1440p capture scaled to 600 px wide destroys text. Cropping to the dialog or console region keeps glyphs readable at a width the client will display without its own downscale. Cropping also reduces the canvas, which reduces every frame.</p>
+
+<h2>4. Compress toward a byte target, not a quality slider</h2>
+
+<p>The three variables are colours per frame, frame count and canvas size. A percentage slider hides which one you just sacrificed. A target — 512 KB for a ticket, 8 MB for Discord, 256 KB for an emoji — forces the encoder to walk those three down until the file fits, leaving the largest file that still passes.</p>
+
+<h2>When GIF is the wrong format</h2>
+
+<p>Over about ten seconds, or with gradients, MP4 or WebM is a fraction of the size and every current chat client plays it inline. GIF survives for the places that accept nothing else: email, older ticketing systems, sticker slots, MIME whitelists. Knowing which one you are dealing with saves an hour of fighting a format that will not win.</p>
+
+<h2>Keeping the recording off a server</h2>
+
+<p>If the capture shows an unreleased build or a client's console, conversion should not upload it either. <a href="https://gifable.org/video-to-gif">Gifable's video to GIF converter</a> decodes and re-encodes inside the browser tab: trim, frame rate, crop and target size on one screen, no upload, no account, no watermark, 100 MB per file.</p>
+
+<footer><p>Notes on GIF weight, frame timing and the places the format still matters.</p></footer>
+</body>
+</html>
